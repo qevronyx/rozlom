@@ -1,6 +1,6 @@
-version=202612251848
-size=1040105179
-sha256=960ac463c2194bdcf484a96f1fcf88726845808fef4fd5be1e3bc6bf55d0b35f
+version=202612252149
+size=1040380284
+sha256=f23038cb4bb2dc32263cb8db56a101f64d9aaf4b49f634a0b798a3ab8a587c32
 zip=https://drive.usercontent.google.com/download?id=1ymMRzN026yl5PvF5NEy95Mz0KQJ8_HNn&export=download&confirm=t
 launcher=21
 launcherurl=https://github.com/qevronyx/rozlom/releases/latest/download/Rozlom_Launcher.exe
