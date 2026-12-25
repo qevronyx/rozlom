@@ -1,0 +1,26 @@
+// Складає сторінку гри з шаблону. Запуск: node build.js [номер_версії] [лаунчер.exe] [архів.zip]
+// Номер версії — як у грі: РРРРММДДГГХХ. Тексти, що міняються з випуском, лежать у news.json.
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const here = __dirname, P = f => path.join(here, f);
+const URL_ = 'https://qevronyx.github.io/rozlom/';
+const DL = 'https://github.com/qevronyx/rozlom/releases/latest/download/Rozlom_Launcher.exe';
+const DRIVE = 'https://drive.usercontent.google.com/download?id=1ONsUGrltsXU0aC3WuIjoA4C_Q8Kjh7rb&amp;export=download&amp;confirm=t';
+const old = fs.existsSync(P('version.txt')) ? fs.readFileSync(P('version.txt'), 'utf8').trim() : '';
+const stamp = (process.argv[2] || old).trim();
+if (!/^\d{12}$/.test(stamp)) { console.error('номер версії має бути з 12 цифр: ' + stamp); process.exit(1); }
+const exe = process.argv[3] || path.join(here, '..', 'Лаунчер_для_друга', 'Rozlom_Launcher.exe');
+const buf = fs.readFileSync(exe), sha = crypto.createHash('sha256').update(buf).digest('hex');
+const news = JSON.parse(fs.readFileSync(P('news.json'), 'utf8'));
+let gb = news.gb; if (process.argv[4] && fs.existsSync(process.argv[4])) gb = (fs.statSync(process.argv[4]).size / 1e9).toFixed(1).replace('.0', '').replace('.', ',');
+const mon = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+const y = stamp.slice(0, 4), m = +stamp.slice(4, 6), d = +stamp.slice(6, 8);
+const map = {
+  URL: URL_, SHORT: URL_.replace('https://', '').replace(/\/$/, ''), DL, DRIVE, SHA: sha, KB: Math.max(1, Math.round(buf.length / 1024)),
+  DATE: `${d} ${mon[m - 1]} ${y} року`, VER: `${stamp.slice(6, 8)}.${stamp.slice(4, 6)}.${y} ${stamp.slice(8, 10)}:${stamp.slice(10, 12)}`,
+  GB: gb, FREE: news.free, STORY: news.story, NEWS: news.list.map(s => `        <li>${s}</li>`).join('\n'),
+};
+let t = fs.readFileSync(P('template.html'), 'utf8');
+t = t.replace(/\{\{([A-Z]+)\}\}/g, (a, k) => { if (!(k in map)) { console.error('невідоме поле ' + k); process.exit(1); } return map[k]; });
+fs.writeFileSync(P('index.html'), t);
+fs.writeFileSync(P('version.txt'), stamp);
+console.log(`сторінку складено: версія ${map.VER}, лаунчер ${map.KB} КБ, ${sha.slice(0, 12)}…, гра ${gb} ГБ`);

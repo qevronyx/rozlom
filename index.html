@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Розлом: гра, де можна знести все місто</title>
+<meta name="description" content="Безкоштовна гра для Windows. Будинки падають по-справжньому, є танки, літаки, монстри, катастрофи й сюжет. Сам або з другом.">
+<link rel="canonical" href="https://qevronyx.github.io/rozlom/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://qevronyx.github.io/rozlom/">
+<meta property="og:title" content="Розлом: гра, де можна знести все місто">
+<meta property="og:description" content="Безкоштовна гра для комп'ютера з Windows. Сам або з другом.">
+<meta property="og:image" content="https://qevronyx.github.io/rozlom/media/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15171c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-cyrillic.woff2" crossorigin>
+<script>document.documentElement.className = 'js';
+(function () { var u = navigator.userAgent, m = /Android|iPhone|iPad|iPod|Mobile/i.test(u) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(u)); document.documentElement.setAttribute('data-dev', m ? 'phone' : 'pc'); })();</script>
+<style>
+@font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url(fonts/inter-latin.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url(fonts/inter-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+:root {
+  --ink: #15171c; --ink2: #3a3c43; --wall: #c4c4c1; --chip: #dfdedb; --edge: #26272b; --fire: #ff9929; --fire-ink: #180f04; --paper: #f5f4f1;
+  --pad: clamp(20px, 5vw, 72px); --gap: clamp(84px, 10.5vw, 156px);
+}
+* { box-sizing: border-box; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--wall) url(media/wall.webp) 50% 0 / 1024px; font: 500 clamp(1.06rem, .98rem + .35vw, 1.25rem)/1.5 Inter, "Segoe UI", Roboto, system-ui, sans-serif; overflow-x: hidden; }
+img, video { display: block; width: 100%; height: 100%; object-fit: cover; }
+h1, h2, h3, p, figure, ol, dl, dd { margin: 0; padding: 0; }
+a { color: inherit; }
+h2 { font-weight: 900; font-size: clamp(2.1rem, 1.2rem + 4.4vw, 4.6rem); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.txt p { margin-top: .9em; max-width: 34em; color: var(--ink2); }
+
+/* перший екран */
+.top { position: relative; }
+.top::after { content: ""; position: absolute; inset: 0 0 -14px; background: var(--edge); clip-path: var(--edge-b, none); z-index: 0; }
+.hero { position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 620px; background: var(--ink); color: var(--paper); overflow: hidden; clip-path: var(--edge-a, none); }
+.hero picture, .hero video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13, 14, 18, .94) 8%, rgba(13, 14, 18, .72) 34%, rgba(13, 14, 18, .12) 66%, rgba(13, 14, 18, .3)); }
+.pitch { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(74px, 11vh, 120px); }
+.word { position: relative; display: block; width: max-content; margin: 0 0 .14em -.05em; font-weight: 900; font-size: min(20.6vw, 15.5rem, 34vh); line-height: .84; letter-spacing: -.045em; }
+.word span { display: block; }
+.word .dn { position: absolute; inset: 0; }
+.js .word .up { clip-path: polygon(-6% -30%, 106% -30%, 106% 39%, 91% 47%, 82% 40%, 70% 53%, 61% 45%, 47% 58%, 36% 48%, 22% 60%, 11% 51%, -6% 58%); }
+.word .dn { visibility: hidden; clip-path: polygon(-6% 58%, 11% 51%, 22% 60%, 36% 48%, 47% 58%, 61% 45%, 70% 53%, 82% 40%, 91% 47%, 106% 39%, 106% 130%, -6% 130%); }
+.js .word .dn { visibility: visible; }
+.word svg { position: absolute; left: -6%; top: 0; width: 112%; height: 100%; overflow: visible; display: none; }
+.js .word svg { display: block; }
+.word path { fill: none; stroke: var(--fire); stroke-width: 1.5; stroke-linejoin: bevel; vector-effect: non-scaling-stroke; }
+.word .fat { stroke-width: clamp(3px, .034em, 7px); } .word path + path { stroke: #ffdcae; stroke-width: clamp(1px, .01em, 2px); }
+.js .word .up { transform: translate(.012em, -.024em); animation: up .5s .55s cubic-bezier(.2, 1.4, .4, 1) both; }
+.js .word .dn { transform: translate(-.014em, .024em); animation: dn .5s .55s cubic-bezier(.2, 1.4, .4, 1) both; }
+.js .word svg { animation: crack .42s .3s cubic-bezier(.6, 0, .3, 1) both; }
+@keyframes up { from { transform: none; } }
+@keyframes dn { from { transform: none; } }
+@keyframes crack { from { clip-path: inset(-40% 100% -40% -10%); } to { clip-path: inset(-40% -10% -40% -10%); } }
+.line { font-weight: 800; font-size: clamp(1.35rem, 1rem + 1.7vw, 2.3rem); line-height: 1.14; letter-spacing: -.02em; text-wrap: balance; }
+.sub { margin-top: .5em; color: #d9d8d4; max-width: 32em; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: clamp(18px, 2.6vh, 30px); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 10px 28px; border: 0; border-radius: 6px; font: 800 1.12rem/1.2 Inter, "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; text-decoration: none; text-align: center; cursor: pointer; background: var(--fire); color: var(--fire-ink); transition: background-color .15s, transform .15s; -webkit-tap-highlight-color: transparent; }
+.btn:hover { background: #ffb052; }
+.btn:active { transform: translateY(2px); }
+.btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.btn.ghost:hover { background: rgba(255, 255, 255, .1); }
+.wall .btn.ghost:hover { background: rgba(0, 0, 0, .07); }
+:focus-visible { outline: 3px solid var(--fire); outline-offset: 4px; }
+.wall :focus-visible { outline-color: var(--ink); }
+.hint { margin-top: 14px; font-size: .95rem; line-height: 1.45; color: #c9c8c4; max-width: 36em; }
+.hint b { color: #fff; font-weight: 700; overflow-wrap: anywhere; }
+.wall .hint { color: var(--ink2); } .wall .hint b { color: var(--ink); }
+[data-dev=phone] .pc, [data-dev=pc] .ph { display: none; }
+
+/* стіна з тріщиною */
+.wall { position: relative; padding: clamp(84px, 10vw, 150px) 0 0; overflow-x: hidden; overflow-x: clip; }
+.cracks { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.cracks svg { position: absolute; left: 0; width: 100%; overflow: visible; }
+.wall > section { position: relative; z-index: 1; padding: 0 var(--pad); margin-bottom: var(--gap); }
+.row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(16px, 3vw, 48px); align-items: center; }
+.txt { position: relative; z-index: 2; grid-column: 1 / -1; }
+
+/* діра в стіні */
+.hole { position: relative; grid-column: 1 / -1; aspect-ratio: 16 / 9; margin: 0 calc(var(--pad) * -.45) 34px; }
+.hole.wide { aspect-ratio: 2.24 / 1; }
+.hole .view, .hole .chip, .hole .edge { position: absolute; inset: 0; transition: clip-path .5s cubic-bezier(.16, .95, .25, 1); }
+.hole .view { overflow: hidden; background: var(--edge); clip-path: var(--c); }
+.hole .edge { inset: -1.1% -.7% -1.5%; background: var(--edge); clip-path: var(--b); }
+.hole .chip { inset: -3.4% -2.1% -3.8%; background: var(--chip); clip-path: var(--a); }
+.hole .bit { position: absolute; background: #b9b8b4; box-shadow: none; opacity: 0; transition: transform .75s cubic-bezier(.15, .7, .3, 1), opacity .1s; }
+.hole .bit::after { content: ""; position: absolute; inset: 42% 0 0; background: #6f6e6b; }
+.hole.shut .view { clip-path: var(--c0); } .hole.shut .edge { clip-path: var(--b0); } .hole.shut .chip { clip-path: var(--a0); }
+.hole.shut .bit { transform: translate(var(--fx), var(--fy)) scale(.3) rotate(0); opacity: 0; }
+.hole:not(.shut) .bit { opacity: 1; transform: rotate(var(--r)); }
+
+/* карти: уламки однієї картинки */
+.maps { display: flex; gap: 6px; margin: 34px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; list-style: none; }
+.maps::-webkit-scrollbar { display: none; }
+.maps li { position: relative; flex: 0 0 62vw; height: 300px; scroll-snap-align: center; background: var(--edge); overflow: hidden; }
+.maps li:nth-child(odd) { clip-path: polygon(0 3%, 100% 0, 95.5% 37%, 100% 61%, 96.5% 100%, 3% 97%, 0 58%, 4.5% 33%); }
+.maps li:nth-child(even) { clip-path: polygon(4% 0, 97% 4%, 100% 41%, 95.5% 66%, 100% 98%, 0 100%, 3.5% 63%, 0 36%); }
+.maps img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.maps b { position: absolute; left: 0; right: 0; bottom: 0; padding: 54px 22px 22px; color: #fff; font-weight: 800; font-size: 1.15rem; line-height: 1.15; background: linear-gradient(to top, rgba(10, 11, 14, .86), transparent); }
+
+/* кроки, новини, питання */
+.steps { list-style: none; margin-top: 34px; display: grid; gap: 30px clamp(24px, 4vw, 64px); }
+.steps li { position: relative; padding-top: 16px; border-top: 4px solid var(--ink); }
+.steps h3 { font-weight: 800; font-size: 1.28rem; line-height: 1.2; letter-spacing: -.015em; }
+.steps p { margin-top: .5em; color: var(--ink2); max-width: 30em; }
+code { font: inherit; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.news { list-style: none; margin: 26px 0 0; padding: 0; max-width: 44em; }
+.news li { padding: 14px 0; border-bottom: 1px solid rgba(21, 23, 28, .24); }
+.faq { margin-top: 26px; max-width: 50em; }
+details { border-bottom: 1px solid rgba(21, 23, 28, .24); }
+summary { padding: 18px 40px 18px 0; font-weight: 800; font-size: 1.15rem; line-height: 1.3; cursor: pointer; list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 11px; height: 11px; margin-top: -9px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(45deg); transition: transform .2s, margin .2s; }
+details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+details p { padding: 0 0 20px; color: var(--ink2); max-width: 40em; }
+details p + p { margin-top: -8px; }
+
+.end { position: relative; background: var(--ink); color: var(--paper); padding: clamp(96px, 12vw, 150px) var(--pad) 34px; clip-path: var(--edge-c, none); }
+.end h2 { max-width: 12em; }
+.end .hint { color: #b9b8b4; } .end .hint b { color: #fff; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: clamp(60px, 9vw, 110px); font-size: .92rem; color: #9b9a96; }
+
+@media (min-width: 860px) {
+  .btn { min-height: 64px; padding: 12px 34px; font-size: 1.2rem; }
+  .hero::after { background: linear-gradient(to top, rgba(13, 14, 18, .9) 3%, rgba(13, 14, 18, .5) 38%, rgba(13, 14, 18, 0) 72%), linear-gradient(to right, rgba(13, 14, 18, .5), rgba(13, 14, 18, 0) 62%); }
+  .hole { margin: 0; }
+  .l .txt { grid-column: 1 / 6; } .l .hole { grid-column: 6 / 13; grid-row: 1; margin-right: calc(var(--pad) * -.55); }
+  .r .hole { grid-column: 1 / 8; grid-row: 1; margin-left: calc(var(--pad) * -.55); } .r .txt { grid-column: 8 / 13; }
+  .full .hole { grid-column: 1 / 13; aspect-ratio: 2.05 / 1; } .full .txt { grid-column: 2 / 9; margin-top: -4.6em; }
+  .full .card { background: var(--ink); color: var(--paper); padding: 34px 38px 36px; clip-path: polygon(0 2%, 34% 0, 71% 2.4%, 100% 0, 99.2% 36%, 100% 71%, 98.8% 100%, 52% 98.4%, 21% 100%, .6% 98%, 1.2% 52%); }
+  .full .card p { color: #cfcec9; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(36px, 6vw, 100px); } .two > div:nth-child(2) { margin-top: 15%; } .two h2 { font-size: clamp(1.9rem, 1rem + 2.7vw, 3.3rem); } .two .hole { margin-bottom: 36px; }
+  .maps { overflow: visible; padding: 0 var(--pad); }
+  .maps li { flex: 1 1 0; min-width: 0; height: clamp(300px, 32vw, 460px); transition: flex-grow .45s cubic-bezier(.2, .8, .2, 1); }
+  .maps li:hover { flex-grow: 3.4; }
+  .maps img { width: auto; min-width: 100%; max-width: none; position: absolute; left: 50%; transform: translateX(-50%); }
+  .maps b { font-size: 1rem; padding: 60px 20px 24px; }
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .split { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(36px, 7vw, 120px); align-items: start; }
+}
+@media (max-width: 859px) {
+  .two > div + div { margin-top: var(--gap); }
+  .go .btn { width: 100%; }
+  .full .card { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="hero">
+    <picture><source media="(min-aspect-ratio: 1/1)" srcset="media/hero-wide.webp"><img src="media/hero-tall.webp" alt="Хмарочос падає на місто" fetchpriority="high"></picture>
+    <video class="bg" muted loop playsinline preload="none" data-wide="media/hero-wide.mp4" data-tall="media/hero-tall.mp4" aria-hidden="true"></video>
+    <div class="pitch">
+      <h1 class="word" aria-label="Розлом"><span class="up" aria-hidden="true">РОЗЛОМ</span><span class="dn" aria-hidden="true">РОЗЛОМ</span><svg viewBox="-6 0 112 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-9 60 L11 51 L22 60 L36 48 L47 58 L61 45 L70 53 L82 40 L91 47 L109 36" class="fat"/><path d="M-9 60 L11 51 L22 60 L36 48 L47 58 L61 45 L70 53 L82 40 L91 47 L109 36"/></svg></h1>
+      <p class="line">Гра, де можна знести все місто</p>
+      <p class="sub">Безкоштовна, для комп'ютера з Windows. Сам або з другом.</p>
+      <div class="go pc">
+        <a class="btn dl" href="https://github.com/qevronyx/rozlom/releases/latest/download/Rozlom_Launcher.exe">Завантажити безкоштовно</a>
+        <a class="btn ghost" href="#yak">Як запустити</a>
+      </div>
+      <p class="hint pc" data-hint>Завантажиться маленький лаунчер (142 КБ), а гру він поставить сам. Версія від 25 грудня 2026 року.</p>
+      <div class="go ph">
+        <button class="btn" type="button" data-share>Надіслати собі на комп'ютер</button>
+        <button class="btn ghost" type="button" data-copy>Скопіювати посилання</button>
+      </div>
+      <p class="hint ph">На телефоні гра не запуститься. На комп'ютері відкрий <b>qevronyx.github.io/rozlom</b></p>
+    </div>
+  </div>
+</header>
+
+<main class="wall">
+  <div class="cracks" aria-hidden="true"></div>
+
+  <section class="row l">
+    <figure class="hole"><div class="view"><video muted loop playsinline preload="none" poster="media/tank.webp" data-src="media/tank.mp4" aria-label="Танк стріляє в будинок, і той обвалюється"></video></div></figure>
+    <div class="txt">
+      <h2>Кожен будинок падає по-справжньому</h2>
+      <p>Тріщини ростуть по стінах, поверхи складаються, вежа хилиться туди, де ти її підірвав. Уламки лишаються на вулиці, і по них доведеться лізти.</p>
+    </div>
+  </section>
+
+  <section class="row r">
+    <figure class="hole"><div class="view"><video muted loop playsinline preload="none" poster="media/beast.webp" data-src="media/beast.mp4" aria-label="Вогняний велетень іде нічною вулицею"></video></div></figure>
+    <div class="txt">
+      <h2>Монстр вищий за будинки</h2>
+      <p>Вісім велетнів, від сталевого павука до вогняного демона. Спробуй зупинити хоча б одного, поки від міста щось лишилося. Можна вдвох.</p>
+    </div>
+  </section>
+
+  <section class="row full">
+    <figure class="hole"><div class="view"><video muted loop playsinline preload="none" poster="media/nuke.webp" data-src="media/nuke.mp4" aria-label="Ядерний гриб над нічним містом"></video></div></figure>
+    <div class="txt card">
+      <h2>Ядерка, торнадо, цунамі</h2>
+      <p>Катастрофу вибираєш сам: яку, де і наскільки сильну. А потім їдеш дивитися, що лишилося від кварталу.</p>
+    </div>
+  </section>
+
+  <section class="two">
+    <div>
+      <figure class="hole"><div class="view"><video muted loop playsinline preload="none" poster="media/car.webp" data-src="media/car.mp4" aria-label="Червоний спорткар тікає від вибухів"></video></div></figure>
+      <div class="txt">
+        <h2>Сідай у будь-що</h2>
+        <p>Спорткар, мотоцикл, танк, бульдозер, гелікоптер, винищувач, катер. Чужу машину можна забрати просто на вулиці, а друг сяде поруч і стрілятиме.</p>
+      </div>
+    </div>
+    <div>
+      <figure class="hole"><div class="view"><video muted loop playsinline preload="none" poster="media/heroes.webp" data-src="media/heroes.mp4" aria-label="Ведмідь, ніндзя, козак, робот і космонавт ідуть вулицею"></video></div></figure>
+      <div class="txt">
+        <h2>Ким захочеш</h2>
+        <p>Ведмідь, ніндзя, козак, лицар, космонавт. Усього 19 персонажів, у кожного свої кольори.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row l">
+    <figure class="hole wide"><div class="view"><img loading="lazy" src="media/story.webp" alt="Сцена із сюжету: нічна пожежа в будинку, напис «Гаряча точка»"></div></figure>
+    <div class="txt">
+      <h2>І сюжет теж є</h2>
+      <p>Ти новенький у бригаді «Кувалда», яка чесно зносить будинки. А корпорація «Моноліт» риє під містом щось недобре. Перша глава вже в грі: сім місій, які можна пройти вдвох. Далі буде.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Дев'ять карт</h2>
+    <ul class="maps">
+      <li><img loading="lazy" src="media/map-city.webp" alt=""><b>Місто</b></li>
+      <li><img loading="lazy" src="media/map-megapolis.webp" alt=""><b>Мегаполіс</b></li>
+      <li><img loading="lazy" src="media/map-night.webp" alt=""><b>Нічне місто</b></li>
+      <li><img loading="lazy" src="media/map-ruins.webp" alt=""><b>Руїни</b></li>
+      <li><img loading="lazy" src="media/map-port.webp" alt=""><b>Порт</b></li>
+      <li><img loading="lazy" src="media/map-village.webp" alt=""><b>Гірське село</b></li>
+      <li><img loading="lazy" src="media/map-desert.webp" alt=""><b>Пустельна база</b></li>
+      <li><img loading="lazy" src="media/map-island.webp" alt=""><b>Острів</b></li>
+      <li><img loading="lazy" src="media/map-yard.webp" alt=""><b>Двори</b></li>
+    </ul>
+  </section>
+
+  <section id="yak">
+    <h2>Як запустити</h2>
+    <ol class="steps">
+      <li><h3>Завантаж лаунчер на комп'ютері</h3><p><span class="pc">Кнопка нижче. </span><span class="ph">Відкрий на комп'ютері <code>qevronyx.github.io/rozlom</code> і натисни «Завантажити». </span>Якщо браузер перепитає про файл, обери «Зберегти».</p></li>
+      <li><h3>Запусти Rozlom_Launcher.exe</h3><p>Windows може попередити про невідомого видавця: у лаунчера ще немає платного цифрового підпису. Натисни «Докладніше», і з'явиться кнопка запуску.</p></li>
+      <li><h3>Натисни «Встановити гру»</h3><p>Завантажиться близько 1 ГБ. Нові версії лаунчер потім ставитиме однією кнопкою, а ярлик з'явиться на робочому столі.</p></li>
+    </ol>
+    <div class="go pc"><a class="btn dl" href="https://github.com/qevronyx/rozlom/releases/latest/download/Rozlom_Launcher.exe">Завантажити безкоштовно</a></div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>Що нового</h2>
+      <p class="hint">Версія від 25 грудня 2026 року</p>
+      <ul class="news">
+        <li>Перша глава сюжету «Перший цвях»: сім місій, самому або вдвох.</li>
+        <li>Двоє в одному транспорті: один кермує, другий стріляє.</li>
+        <li>У машину тепер сідають по-справжньому, а водія можна витягти з-за керма.</li>
+        <li>19 нових персонажів і магазин скінів.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Питання</h2>
+      <div class="faq">
+        <details><summary>На телефон буде?</summary><p>Ні, зараз гра працює тільки на Windows 10 і 11.</p></details>
+        <details><summary>Чи потягне мій комп'ютер?</summary><p>Потрібні 64-бітна Windows 10 або 11, близько 3 ГБ вільного місця і відеокарта з підтримкою Vulkan. Ми перевіряли на RTX 4060 Ti. Для слабших карт є чотири рівні якості, і під час першого запуску гра сама підбирає потрібний.</p></details>
+        <details><summary>Як грати з другом?</summary><p>У головному меню є «Гра з другом»: один створює гру, другий вводить його адресу. В одній домашній мережі це працює одразу.</p><p>Через інтернет обом потрібна безкоштовна програма Radmin VPN. Зайдіть в одну мережу, і гра покаже адресу, яку треба дати другові. Версія гри в обох має бути однакова.</p></details>
+        <details><summary>Це точно безкоштовно?</summary><p>Так. Реклами й покупок за справжні гроші немає, скіни й техніка купуються за ігрові.</p></details>
+        <details><summary>Файл не завантажується</summary><p>Спробуй <a href="https://drive.usercontent.google.com/download?id=1ONsUGrltsXU0aC3WuIjoA4C_Q8Kjh7rb&amp;export=download&amp;confirm=t">запасне посилання на Google Диск</a>, там той самий лаунчер. Перевірити файл можна за контрольною сумою SHA-256: <code>e29b5af78b79ea8f4c5e7a0e180e27de3a3fdb2331af712b1943c8d86c4aa9bb</code></p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <h2>Місто ще стоїть. Поки що.</h2>
+  <div class="go pc"><a class="btn dl" href="https://github.com/qevronyx/rozlom/releases/latest/download/Rozlom_Launcher.exe">Завантажити безкоштовно</a></div>
+  <div class="go ph"><button class="btn" type="button" data-share>Надіслати собі на комп'ютер</button><button class="btn ghost" type="button" data-copy>Скопіювати посилання</button></div>
+  <p class="hint ph">Адреса для комп'ютера: <b>qevronyx.github.io/rozlom</b></p>
+  <p class="foot"><span>Розлом, версія 25.12.2026 02:38</span><a href="licenses.txt">Автори матеріалів і ліцензії</a></p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var URLS = 'https://qevronyx.github.io/rozlom/', $ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function r(a, b) { return a + (b - a) * rnd(); }
+  var root = document.documentElement;
+
+  // рваний край першого екрана й підвалу
+  function ragged(n, lo, hi) { var p = []; for (var i = 0; i <= n; i++) p.push([i ? i === n ? 100 : i * 100 / n + r(-1.6, 1.6) : 0, r(lo, hi) * (i % 2 ? 1 : .35)]); return p; }
+  var edge = ragged(innerWidth < 860 ? 13 : 27, 6, innerWidth < 860 ? 34 : 52);
+  function bottom(d) { return 'polygon(0 0,100% 0,' + edge.slice().reverse().map(function (q) { return q[0].toFixed(2) + '% calc(100% - ' + Math.max(0, q[1] - d).toFixed(1) + 'px)'; }).join(',') + ')'; }
+  root.style.setProperty('--edge-a', bottom(0)); root.style.setProperty('--edge-b', bottom(3));
+  var e2 = ragged(innerWidth < 860 ? 13 : 27, 4, 40);
+  root.style.setProperty('--edge-c', 'polygon(' + e2.map(function (q) { return q[0].toFixed(2) + '% ' + q[1].toFixed(1) + 'px'; }).join(',') + ',100% 100%,0 100%)');
+
+  // діри: ламаний контур по периметру; закрита діра — це вузька тріщина посередині
+  function pts(n, rough) {
+    var a = [];
+    for (var i = 0; i < n; i++) {
+      var t = (i + r(-.3, .3)) / n * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), k = Math.pow(Math.pow(Math.abs(c), 7) + Math.pow(Math.abs(s), 7), -1 / 7), q = 1 - rough * (i % 2 ? r(.35, 1) : r(0, .3));
+      a.push([50 + 50 * c * k * q, 50 + 50 * s * k * q]);
+    }
+    return a;
+  }
+  function poly(a) { return 'polygon(' + a.map(function (p) { return p[0].toFixed(2) + '% ' + p[1].toFixed(2) + '%'; }).join(',') + ')'; }
+  function slit(a, w) { return a.map(function (p, i) { var x = p[0], mid = 50 + Math.sin(x * .23) * 5 + Math.sin(x * .61) * 3; return [50 + (x - 50) * .92, mid + (p[1] < 50 ? -w : w) * (1 - Math.abs(x - 50) / 54)]; }); }
+  var holes = $('.hole');
+  holes.forEach(function (h) {
+    var small = innerWidth < 860, base = pts(small ? 26 : 38, small ? .05 : .055);
+    var jit = function (k) { return base.map(function (p) { return [p[0] + r(-k, k), p[1] + r(-k, k)]; }); };
+    var b = jit(.35), a = jit(1.1);
+    h.style.setProperty('--c', poly(base)); h.style.setProperty('--b', poly(b)); h.style.setProperty('--a', poly(a));
+    h.style.setProperty('--c0', poly(slit(base, .6))); h.style.setProperty('--b0', poly(slit(b, 1.1))); h.style.setProperty('--a0', poly(slit(a, 1.5)));
+    var v = h.firstElementChild, ed = document.createElement('i'), ch = document.createElement('i');
+    ed.className = 'edge'; ch.className = 'chip'; h.insertBefore(ed, v); h.insertBefore(ch, ed);
+    if (calm) return;
+    for (var i = 0, n = small ? 9 : 16; i < n; i++) {
+      var d = document.createElement('i'), s = r(5, small ? 15 : 24), x = r(4, 96); d.className = 'bit';
+      d.style.cssText = 'left:' + x.toFixed(1) + '%;top:calc(100% + ' + r(4, small ? 20 : 34).toFixed(0) + 'px);width:' + s.toFixed(0) + 'px;height:' + (s * r(.55, .9)).toFixed(0) + 'px;--r:' + r(-50, 50).toFixed(0) + 'deg;--fx:' + ((50 - x) * r(.6, 2)).toFixed(0) + 'px;--fy:-' + r(120, 260).toFixed(0) + 'px;clip-path:' + poly(pts(7, .32)) + ';transition-delay:' + r(0, .12).toFixed(2) + 's';
+      h.appendChild(d);
+    }
+    h.classList.add('shut');
+  });
+
+  // тріщина росте стіною, коли гортаєш
+  var wall = document.querySelector('.wall'), box = document.querySelector('.cracks'), parts = [], CH = 800;
+  function build() {
+    seed = 41; box.textContent = ''; parts = [];
+    var W = wall.clientWidth, H = wall.offsetHeight, small = W < 860, x = W * (small ? .16 : .3), y = -4, line = [], goal = x, NS = 'http://www.w3.org/2000/svg';
+    var o = wall.getBoundingClientRect(), pad = small ? 7 : 22, busy = [];
+    $('h2, p, li, summary, .btn, .card', wall).forEach(function (e) {
+      if (!e.offsetParent || e.closest('.maps')) return; var g = document.createRange(); g.selectNodeContents(e); var b = e.classList.contains('card') || e.classList.contains('btn') ? e.getBoundingClientRect() : g.getBoundingClientRect();
+      if (b.height) busy.push([b.top - o.top - 10, b.bottom - o.top + 10, b.left - o.left - pad, b.right - o.left + pad]);
+    });
+    // вільні проміжки на цій висоті: найближчий до тріщини
+    function lane(y0, y1, x) {
+      var l = busy.filter(function (b) { return b[1] > y0 && b[0] < y1; }).sort(function (a, b) { return a[2] - b[2]; }), at = 3, best = null, bd = 1e9;
+      function free(a, b) { if (b - a < (small ? 5 : 26)) return; var c = Math.max(a + 2, Math.min(b - 2, x)), d = Math.abs(c - x); if (d < bd) { bd = d; best = [a, b]; } }
+      l.forEach(function (b) { free(at, b[2]); at = Math.max(at, b[3]); }); free(at, W - 3); return best || (x < W / 2 ? [2, 7] : [W - 7, W - 2]);
+    }
+    var side = 1;
+    while (y < H) {
+      var f = lane(y, y + (small ? 190 : 260), x), near = lane(y, y + 40, x), wideF = f[1] - f[0];
+      if (wideF > W * .5) { if (rnd() < .12) side = -side; goal = f[0] + wideF * (side > 0 ? .78 : .26); } else goal = (f[0] + f[1]) / 2;
+      line.push([x, y, r(small ? .8 : 1.2, small ? 2.6 : 4.6)]);
+      var st = r(14, wideF < 60 ? 34 : 58), lim = st * (wideF < W * .5 ? 1.9 : 1.1); y += st;
+      x += Math.max(-lim, Math.min(lim, (goal - x) * (wideF < W * .5 ? .55 : r(.06, .22)))) + r(-1, 1) * Math.min(st * .6, wideF * .34);
+      if (x > near[0] - 40 && x < near[1] + 40) x = Math.max(near[0] + 1, Math.min(near[1] - 1, x)); x = Math.max(3, Math.min(W - 3, x));
+    }
+    line.push([x, H + 6, 1]);
+    for (var i = 0; i * CH < H; i++) {
+      var top = i * CH, bot = top + CH, sv = document.createElementNS(NS, 'svg'); sv.setAttribute('height', CH); sv.setAttribute('viewBox', '0 0 ' + W + ' ' + CH); sv.style.top = top + 'px'; sv.style.height = CH + 'px';
+      var L = '', R = [], F = '', B = '';
+      for (var k = 0; k < line.length; k++) {
+        var p = line[k], q = line[k + 1]; if ((q ? q[1] : p[1]) < top - 4 || (k ? line[k - 1][1] : p[1]) > bot + 4) continue;
+        var X = p[0].toFixed(1), Y = (p[1] - top).toFixed(1); L += (L ? 'L' : 'M') + (p[0] - p[2]).toFixed(1) + ' ' + Y; R.push((p[0] + p[2]).toFixed(1) + ' ' + Y); F += (F ? 'L' : 'M') + X + ' ' + Y;
+        if (q && k % 3 === 1 && (lane(p[1] - 10, p[1] + 60, p[0])[1] - lane(p[1] - 10, p[1] + 60, p[0])[0]) > (small ? 120 : 200)) { var dir = (k % 2 ? 1 : -1), bx = p[0], by = p[1] - top, n = 2 + Math.floor(rnd() * 4); B += 'M' + X + ' ' + Y; for (var g = 0; g < n; g++) { bx += dir * r(8, small ? 20 : 38); by += r(-4, 26); B += 'L' + bx.toFixed(1) + ' ' + by.toFixed(1); } }
+      }
+      function add(d, fill, stroke, w, o) { var e = document.createElementNS(NS, 'path'); e.setAttribute('d', d); e.setAttribute('fill', fill); if (stroke) { e.setAttribute('stroke', stroke); e.setAttribute('stroke-width', w); e.setAttribute('stroke-linejoin', 'bevel'); } if (o) e.setAttribute('opacity', o); sv.appendChild(e); }
+      add(F, 'none', '#ecebe8', small ? 9 : 14, .5); add(B, 'none', '#ecebe8', 4, .4); add(B, 'none', '#2b2c30', 1.4); add(L + 'L' + R.reverse().join('L') + 'Z', '#1d1e22', '#1d1e22', 1); add(F, 'none', '#ff9929', small ? .9 : 1.3, .95);
+      box.appendChild(sv); parts.push({ e: sv, top: top, s: -1 });
+    }
+    tip = -1; grow();
+  }
+  var tip = -1, ask = false;
+  function grow() {
+    ask = false; var t = calm ? 1e9 : Math.max(tip, innerHeight * .72 - wall.getBoundingClientRect().top); if (t === tip) return; tip = t;
+    parts.forEach(function (p) { var k = Math.max(0, Math.min(CH, tip - p.top)); if (k !== p.s) { p.s = k; p.e.style.clipPath = k >= CH ? 'none' : 'inset(-6px -400px ' + (CH - k).toFixed(0) + 'px -400px)'; } });
+  }
+  addEventListener('scroll', function () { if (!ask) { ask = true; requestAnimationFrame(grow); } }, { passive: true });
+  var lastW = 0; function fit() { if (wall.clientWidth !== lastW) { lastW = wall.clientWidth; build(); } }
+  addEventListener('load', function () { lastW = 0; fit(); }); addEventListener('resize', fit); fit();
+
+  // відео грають лише тоді, коли їх видно
+  function play(v) { if (calm) return; if (!v.src) { var tall = innerHeight > innerWidth; v.src = v.dataset.src || (tall ? v.dataset.tall : v.dataset.wide); v.muted = true; } var p = v.play(); if (p) p.catch(function () { }); }
+  var bg = document.querySelector('.bg'); if (calm) bg.remove();
+  if ('IntersectionObserver' in window) {
+    var see = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { rootMargin: '120px' });
+    $('video').forEach(function (v) { see.observe(v); });
+    var open = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('shut'); open.unobserve(e.target); } }); }, { threshold: .34 });
+    holes.forEach(function (h) { open.observe(h); });
+  } else { holes.forEach(function (h) { h.classList.remove('shut'); }); $('video').forEach(play); }
+
+  // телефон: надіслати або скопіювати адресу
+  function said(b, t) { if (!b.dataset.t) b.dataset.t = b.textContent; b.textContent = t; clearTimeout(b.tm); b.tm = setTimeout(function () { b.textContent = b.dataset.t; }, 2600); }
+  function old(t) { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, 999); var ok = false; try { ok = document.execCommand('copy'); } catch (e) { } a.remove(); return ok; }
+  function copy(b) { var ok = function () { said(b, 'Скопійовано'); }, no = function () { said(b, old(URLS) ? 'Скопійовано' : 'Перепиши адресу знизу'); }; if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(URLS).then(ok, no); else no(); }
+  $('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copy(b); }); });
+  $('[data-share]').forEach(function (b) {
+    if (!navigator.share) b.textContent = 'Надіслати собі в Telegram';
+    b.addEventListener('click', function () {
+      if (navigator.share) navigator.share({ title: 'Розлом', text: 'Гра «Розлом» для комп\'ютера', url: URLS }).catch(function () { });
+      else location.href = 'https://t.me/share/url?url=' + encodeURIComponent(URLS) + '&text=' + encodeURIComponent('Гра «Розлом» для комп\'ютера');
+    });
+  });
+  $('.dl').forEach(function (a) { a.addEventListener('click', function () { var h = document.querySelector('[data-hint]'); h.innerHTML = 'Лаунчер завантажується. Відкрий <b>Rozlom_Launcher.exe</b> і натисни «Встановити гру».'; setTimeout(function () { said(a, 'Завантажується'); }, 60); }); });
+})();
+</script>
+</body>
+</html>

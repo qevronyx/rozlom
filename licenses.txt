@@ -1,0 +1,71 @@
+РОЗЛОМ — звідки що взято
+========================
+
+Створено для цієї гри власноруч (Blender, скрипти в Tools/modern, код гри):
+  усі машини, мотоцикли, вантажівка, кран, бульдозер, танк, літаки, гелікоптери, катер;
+  зброя, інструменти й руки; усі монстри; будівлі, інтер'єри, меблі; дерева, кущі, трава;
+  вуличні речі, заправка, військова база, порт, метро; уламки, купи щебеню, тріщини;
+  ефекти (дим, пил, вогонь, вибухи), бетон стін, значки, картинки й екрани меню.
+
+Текстури й небо:
+  Poly Haven (polyhaven.com), CC0 — цегла, штукатурка, асфальт, плитка, дерево, метал, ґрунт, пісок, черепиця, HDRI неба.
+  Серед них: rough_linen; concrete_pavers (Amal Kumar); dense_sand (Dimitrios Savva); coast_sand_01, forest_leaves_02,
+  brown_mud_dry (Rob Tuytel); clay_roof_tiles_02 (Amal Kumar); corrugated_iron_02 (Jenelle van Heerden, Sergej Majboroda).
+
+Люди на вулицях і мотоциклісти:
+  Microsoft Rocketbox Avatar Library — https://github.com/microsoft/Microsoft-Rocketbox
+  Змінено: текстури зменшено, анімації ходьби, бігу, бійки й падіння перенесено з персонажів Quaternius (CC0),
+  мотоциклістів посаджено в позу водія; шоломи — власні моделі гри.
+  Ліцензія MIT:
+    MIT License
+    
+    Copyright (c) 2020 Microsoft
+    
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+    
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+    
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+  Частина перехожих і анімації — Quaternius (quaternius.com), CC0 1.0.
+
+Шрифт інтерфейсу:
+  Inter — The Inter Project Authors (rsms.me/inter), SIL Open Font License 1.1 (Assets/Fonts/Inter_OFL.txt).
+
+Рушій:
+  This game uses Godot Engine, available under the following license:
+
+    Copyright (c) 2014-present Godot Engine contributors.
+    Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+  Частини рушія (Jolt Physics, FreeType, mbedTLS та інші) — https://godotengine.org/license
+  .NET Runtime — Microsoft, ліцензія MIT.
