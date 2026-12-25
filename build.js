@@ -1,4 +1,4 @@
-// Складає сторінку гри з шаблону. Запуск: node build.js [номер_версії] [лаунчер.exe] [архів.zip]
+// Складає сторінку гри з шаблону й latest.txt для лаунчера. Запуск: node build.js [номер_версії] [лаунчер.exe] [розмір_архіву sha256_архіву]
 // Номер версії — як у грі: РРРРММДДГГХХ. Тексти, що міняються з випуском, лежать у news.json.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const here = __dirname, P = f => path.join(here, f);
@@ -11,7 +11,11 @@ if (!/^\d{12}$/.test(stamp)) { console.error('номер версії має б�
 const exe = process.argv[3] || path.join(here, '..', 'Лаунчер_для_друга', 'Rozlom_Launcher.exe');
 const buf = fs.readFileSync(exe), sha = crypto.createHash('sha256').update(buf).digest('hex');
 const news = JSON.parse(fs.readFileSync(P('news.json'), 'utf8'));
-let gb = news.gb; if (process.argv[4] && fs.existsSync(process.argv[4])) gb = (fs.statSync(process.argv[4]).size / 1e9).toFixed(1).replace('.0', '').replace('.', ',');
+// latest.txt читає лаунчер: версія, розмір і контрольна сума архіву, звідки качати, найновіший лаунчер
+const was = {}; if (fs.existsSync(P('latest.txt'))) for (const l of fs.readFileSync(P('latest.txt'), 'utf8').split('\n')) { const e = l.indexOf('='); if (e > 0) was[l.slice(0, e)] = l.slice(e + 1).trim(); }
+const same = was.version === stamp, size = process.argv[4] || (same ? was.size : ''), zsha = process.argv[5] || (same ? was.sha256 : '');
+let gb = news.gb; if (+size > 0) gb = (+size / 1e9).toFixed(1).replace('.0', '').replace('.', ',');
+const lnum = +(/const int Build = (\d+);/.exec(fs.readFileSync(path.join(here, '..', 'Launcher', 'Program.cs'), 'utf8')) || [0, 0])[1];
 const mon = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
 const y = stamp.slice(0, 4), m = +stamp.slice(4, 6), d = +stamp.slice(6, 8);
 const map = {
@@ -23,4 +27,5 @@ let t = fs.readFileSync(P('template.html'), 'utf8');
 t = t.replace(/\{\{([A-Z]+)\}\}/g, (a, k) => { if (!(k in map)) { console.error('невідоме поле ' + k); process.exit(1); } return map[k]; });
 fs.writeFileSync(P('index.html'), t);
 fs.writeFileSync(P('version.txt'), stamp);
-console.log(`сторінку складено: версія ${map.VER}, лаунчер ${map.KB} КБ, ${sha.slice(0, 12)}…, гра ${gb} ГБ`);
+fs.writeFileSync(P('latest.txt'), [`version=${stamp}`, `size=${size || 0}`, `sha256=${zsha || ''}`, ...news.zips.map(z => 'zip=' + z), `launcher=${lnum}`, `launcherurl=${DL}`, `launchersha=${sha}`, ''].join('\n'));
+console.log(`сторінку складено: версія ${map.VER}, лаунчер ${map.KB} КБ, ${sha.slice(0, 12)}…, гра ${gb} ГБ, архів ${size || '?'} ${(zsha || '?').slice(0, 12)}`);
