@@ -1,4 +1,5 @@
 // Складає сторінку гри з шаблону й latest.txt для лаунчера. Запуск: node build.js [номер_версії] [лаунчер.exe] [розмір_архіву sha256_архіву]
+// Змінна GHZIP — адреса архіву гри на GitHub (її передає publish.sh); none — архіву там немає; не задано — лишити, як було для цієї версії.
 // Номер версії — як у грі: РРРРММДДГГХХ. Тексти, що міняються з випуском, лежать у news.json.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const here = __dirname, P = f => path.join(here, f);
@@ -15,6 +16,9 @@ const news = JSON.parse(fs.readFileSync(P('news.json'), 'utf8'));
 const was = {}; if (fs.existsSync(P('latest.txt'))) for (const l of fs.readFileSync(P('latest.txt'), 'utf8').split('\n')) { const e = l.indexOf('='); if (e > 0) was[l.slice(0, e)] = l.slice(e + 1).trim(); }
 const same = was.version === stamp, size = process.argv[4] || (same ? was.size : ''), zsha = process.argv[5] || (same ? was.sha256 : '');
 let gb = news.gb; if (+size > 0) gb = (+size / 1e9).toFixed(1).replace('.0', '').replace('.', ',');
+// звідки лаунчер бере гру: спершу GitHub (там немає денного обмеження), потім запасні адреси з news.json (Google Диск)
+const wasHub = fs.existsSync(P('latest.txt')) ? (/^zip=(https:\/\/github\.com\/\S+)/m.exec(fs.readFileSync(P('latest.txt'), 'utf8')) || [])[1] : '';
+const hub = process.env.GHZIP ? process.env.GHZIP.replace(/^none$/, '') : same ? wasHub : '', zips = [...(hub ? [hub] : []), ...news.zips];
 const lnum = +(/const int Build = (\d+);/.exec(fs.readFileSync(path.join(here, '..', 'Launcher', 'Program.cs'), 'utf8')) || [0, 0])[1];
 const mon = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
 const y = stamp.slice(0, 4), m = +stamp.slice(4, 6), d = +stamp.slice(6, 8);
@@ -27,5 +31,5 @@ let t = fs.readFileSync(P('template.html'), 'utf8');
 t = t.replace(/\{\{([A-Z]+)\}\}/g, (a, k) => { if (!(k in map)) { console.error('невідоме поле ' + k); process.exit(1); } return map[k]; });
 fs.writeFileSync(P('index.html'), t);
 fs.writeFileSync(P('version.txt'), stamp);
-fs.writeFileSync(P('latest.txt'), [`version=${stamp}`, `size=${size || 0}`, `sha256=${zsha || ''}`, ...news.zips.map(z => 'zip=' + z), `launcher=${lnum}`, `launcherurl=${DL}`, `launchersha=${sha}`, ''].join('\n'));
-console.log(`сторінку складено: версія ${map.VER}, лаунчер ${map.KB} КБ, ${sha.slice(0, 12)}…, гра ${gb} ГБ, архів ${size || '?'} ${(zsha || '?').slice(0, 12)}`);
+fs.writeFileSync(P('latest.txt'), [`version=${stamp}`, `size=${size || 0}`, `sha256=${zsha || ''}`, ...zips.map(z => 'zip=' + z), `launcher=${lnum}`, `launcherurl=${DL}`, `launchersha=${sha}`, ''].join('\n'));
+console.log(`сторінку складено: версія ${map.VER}, лаунчер ${map.KB} КБ, ${sha.slice(0, 12)}…, гра ${gb} ГБ, архів ${size || '?'} ${(zsha || '?').slice(0, 12)}, адрес для завантаження ${zips.length}`);
