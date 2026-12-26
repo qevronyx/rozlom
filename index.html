@@ -97,6 +97,32 @@ h2 { font-weight: 900; font-size: clamp(2.1rem, 1.2rem + 4.4vw, 4.6rem); line-he
 .hole.shut .bit { transform: translate(var(--fx), var(--fy)) scale(.3) rotate(0); opacity: 0; }
 .hole:not(.shut) .bit { opacity: 1; transform: rotate(var(--r)); }
 
+/* радіо: шкала приймача на чорній плиті */
+.fm h2 { max-width: 13em; } .fm .lead { margin-top: .9em; max-width: 36em; color: var(--ink2); }
+.tuner { margin: 34px calc(var(--pad) * -.45) 0; padding: 30px clamp(20px, 4vw, 54px) 38px; background: var(--ink); color: var(--paper); clip-path: polygon(0 1.6%, 23% 0, 58% 1.8%, 100% .3%, 99.3% 31%, 100% 66%, 99.1% 99.4%, 64% 98.2%, 27% 100%, .5% 98.4%, 1% 55%); }
+.dial { position: relative; height: 66px; margin: 0 2px; }
+.dial i { position: absolute; bottom: 22px; width: 1px; height: 11px; background: #8d8c88; }
+.dial i.m { height: 21px; width: 2px; background: #dcdbd6; } .dial i.m::after { content: attr(data-n); position: absolute; top: 25px; left: 50%; transform: translateX(-50%); font: 600 .78rem/1 Inter, sans-serif; color: #a9a8a3; }
+.dial .st { position: absolute; bottom: 47px; width: 9px; height: 9px; margin-left: -4px; transform: rotate(45deg); }
+.dial .needle { position: absolute; z-index: 1; top: 0; bottom: 17px; width: 3px; height: auto; margin-left: -1px; background: var(--fire); transition: left .5s cubic-bezier(.3, 1.35, .5, 1); }
+.air { display: grid; grid-template-columns: auto 1fr; gap: 4px clamp(16px, 2.4vw, 30px); align-items: center; margin-top: 24px; }
+.play { width: 76px; height: 76px; border: 0; border-radius: 50%; padding: 0; background: var(--fire); color: var(--fire-ink); cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.play:hover { background: #ffb052; } .play:active { transform: translateY(2px); } .play svg { width: 34px; height: 34px; fill: currentColor; } .play .b { display: none; } .on .play .a { display: none; } .on .play .b { display: block; }
+.air b { display: block; font-weight: 900; font-size: clamp(1.6rem, 1.1rem + 2.1vw, 2.7rem); line-height: 1.05; letter-spacing: -.03em; }
+.air span { display: block; margin-top: .3em; color: #cfcec9; font-size: 1rem; line-height: 1.35; }
+.wave { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 2px; height: 64px; margin-top: 18px; cursor: pointer; touch-action: manipulation; }
+.wave i { flex: 1 1 0; min-width: 0; background: #4b4c52; }
+.wave i.d { background: var(--c, var(--fire)); }
+.pick { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+.pick button { display: flex; align-items: baseline; gap: 12px; width: 100%; min-height: 50px; padding: 12px 0 10px; border: 0; border-top: 1px solid rgba(255, 255, 255, .2); background: none; color: inherit; font: 700 1rem/1.2 Inter, "Segoe UI", sans-serif; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pick button small { order: 2; margin-left: auto; font: 500 .86rem/1 Inter, sans-serif; color: #a9a8a3; } .pick button:hover { color: var(--fire); } .pick [aria-pressed=true] { color: var(--fire); border-top-color: var(--fire); }
+.tuner :focus-visible { outline-color: var(--fire); }
+@media (min-width: 860px) {
+  .tuner { display: grid; grid-template-columns: 1fr minmax(270px, 27%); gap: 34px clamp(36px, 5vw, 80px); margin: 44px calc(var(--pad) * -.45) 0; padding: 40px clamp(36px, 4.4vw, 64px) 50px; }
+  .dial { grid-column: 1 / -1; } .air { margin: 0; align-content: space-between; } .play { width: 92px; height: 92px; } .play svg { width: 40px; height: 40px; }
+  .wave { height: 150px; gap: 3px; margin-top: 30px; } .pick { grid-template-columns: 1fr; margin: 0; } .pick button { min-height: 46px; }
+}
+
 /* карти: уламки однієї картинки */
 .maps { display: flex; gap: 6px; margin: 34px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; list-style: none; }
 .maps::-webkit-scrollbar { display: none; }
@@ -253,7 +279,17 @@ details p + p { margin-top: -8px; }
     <figure class="hole wide"><div class="view"><img loading="lazy" src="media/rank.webp" alt="Троє персонажів на вечірній засніженій вулиці: один ніби з нічного неба, другий із білого мармуру з золотими тріщинами, третій із каменю, що світиться зсередини"></div></figure>
     <div class="txt">
       <h2>Трьох не купиш</h2>
-      <p>Зоряного, Людину-Розлом і Легенду дають лише за рівень. Він росте за все, що ти робиш у грі. А ще щодня є три нові завдання, і на тебе чекають 63 досягнення.</p>
+      <p>Зоряного, Людину-Розлом і Легенду дають лише за рівень. Він росте за все, що ти робиш у грі. А ще щодня є три нові завдання, і на тебе чекають 64 досягнення.</p>
+    </div>
+  </section>
+
+  <section class="fm" id="radio">
+    <h2>У кожній машині грає радіо</h2>
+    <p class="lead">Сім станцій і 23 пісні, усі зроблено для цієї гри. Друг, який сидить поруч, чує те саме. Увімкни й послухай.</p>
+    <div class="tuner" data-fm>
+      <div class="dial" aria-hidden="true"></div>
+      <div class="air"><button class="play" type="button" aria-label="Грати"><svg class="a" viewBox="0 0 24 24"><path d="M7 4.2v15.6L20 12z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button><p aria-live="polite"><b></b><span></span></p><div class="wave"></div></div>
+      <ul class="pick"></ul>
     </div>
   </section>
 
@@ -277,7 +313,7 @@ details p + p { margin-top: -8px; }
     <ol class="steps">
       <li><h3>Завантаж лаунчер на комп'ютері</h3><p><span class="pc">Кнопка нижче. </span><span class="ph">Відкрий на комп'ютері <code>qevronyx.github.io/rozlom</code> і натисни «Завантажити». </span>Якщо браузер перепитає про файл, обери «Зберегти».</p></li>
       <li><h3>Запусти Rozlom_Launcher.exe</h3><p>Windows може попередити про невідомого видавця: у лаунчера ще немає платного цифрового підпису. Натисни «Докладніше», і з'явиться кнопка запуску.</p></li>
-      <li><h3>Натисни «Встановити гру»</h3><p>Завантажиться близько 1,1 ГБ. Нові версії лаунчер потім ставитиме однією кнопкою, а ярлик з'явиться на робочому столі.</p></li>
+      <li><h3>Натисни «Встановити гру»</h3><p>Завантажиться близько 1,2 ГБ. Нові версії лаунчер потім ставитиме однією кнопкою, а ярлик з'явиться на робочому столі.</p></li>
     </ol>
     <div class="go pc"><a class="btn dl" href="https://github.com/qevronyx/rozlom/releases/latest/download/Rozlom_Launcher.exe">Завантажити безкоштовно</a></div>
   </section>
@@ -287,10 +323,13 @@ details p + p { margin-top: -8px; }
       <h2>Що нового</h2>
       <p class="hint">Версія від 26 грудня 2026 року</p>
       <ul class="news">
+        <li>Радіо в машинах: сім станцій і 23 пісні, усі зроблено для цієї гри. Тримай Q і вибирай хвилю мишею.</li>
+        <li>Пішки радіо теж грає, у навушниках: клавіші «,» та «.».</li>
+        <li>Удвох в одній машині ви чуєте ту саму пісню, а чужу машину з гучним радіо чути ще здалеку.</li>
+        <li>З'явилася музика в головному меню, у погонях, боях і місіях. Гучність музики й радіо налаштовується окремо.</li>
         <li>Рівень гравця, від 1 до 100. Росте за все, що ти робиш, а нові рівні дають гроші, деталі для машини, техніку й персонажів.</li>
-        <li>Щодня три нові завдання: легке, середнє й важке. Невдале одне можна замінити.</li>
-        <li>63 досягнення з бронзою, сріблом і золотом. Деякі секретні, шукай сам.</li>
-        <li>Три персонажі, яких не купити: Зоряний, Людина-Розлом і Легенда.</li>
+        <li>Щодня три нові завдання: легке, середнє й важке.</li>
+        <li>64 досягнення з бронзою, сріблом і золотом. Деякі секретні, шукай сам.</li>
         <li>Стіну будинку тепер можна пробити машиною і в'їхати всередину, а танк і бульдозер дотиснуть її навіть без розгону.</li>
         <li>Своя машина: дев'ять кузовів, фарба, тюнінг і власний номер. Клавіша I викликає її будь-куди.</li>
       </ul>
@@ -314,7 +353,7 @@ details p + p { margin-top: -8px; }
   <div class="go pc"><a class="btn dl" href="https://github.com/qevronyx/rozlom/releases/latest/download/Rozlom_Launcher.exe">Завантажити безкоштовно</a></div>
   <div class="go ph"><button class="btn" type="button" data-share>Надіслати собі на комп'ютер</button><button class="btn ghost" type="button" data-copy>Скопіювати посилання</button></div>
   <p class="hint ph">Адреса для комп'ютера: <b>qevronyx.github.io/rozlom</b></p>
-  <p class="foot"><span>Розлом, версія 26.12.2026 12:57</span><a href="licenses.txt">Автори матеріалів і ліцензії</a></p>
+  <p class="foot"><span>Розлом, версія 26.12.2026 17:00</span><a href="licenses.txt">Автори матеріалів і ліцензії</a></p>
 </footer>
 
 <script>
@@ -369,8 +408,8 @@ details p + p { margin-top: -8px; }
     seed = 41; box.textContent = ''; parts = [];
     var W = wall.clientWidth, H = wall.offsetHeight, small = W < 860, x = W * (small ? .16 : .3), y = -4, line = [], goal = x, NS = 'http://www.w3.org/2000/svg';
     var o = wall.getBoundingClientRect(), pad = small ? 7 : 22, busy = [];
-    $('h2, p, li, summary, .btn, .card', wall).forEach(function (e) {
-      if (!e.offsetParent || e.closest('.maps')) return; var g = document.createRange(); g.selectNodeContents(e); var b = e.classList.contains('card') || e.classList.contains('btn') ? e.getBoundingClientRect() : g.getBoundingClientRect();
+    $('h2, p, li, summary, .btn, .card, .tuner', wall).forEach(function (e) {
+      if (!e.offsetParent || e.closest('.maps') || e.closest('.tuner') && !e.classList.contains('tuner')) return; var g = document.createRange(); g.selectNodeContents(e); var b = e.classList.contains('card') || e.classList.contains('tuner') || e.classList.contains('btn') ? e.getBoundingClientRect() : g.getBoundingClientRect();
       if (b.height) busy.push([b.top - o.top - 10, b.bottom - o.top + 10, b.left - o.left - pad, b.right - o.left + pad]);
     });
     // вільні проміжки на цій висоті: найближчий до тріщини
@@ -421,6 +460,41 @@ details p + p { margin-top: -8px; }
     var open = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('shut'); open.unobserve(e.target); } }); }, { threshold: .34 });
     holes.forEach(function (h) { open.observe(h); });
   } else { holes.forEach(function (h) { h.classList.remove('shut'); }); $('video').forEach(play); }
+
+  // радіо: шкала, станції й справжні уривки пісень
+  (function () {
+    var box = document.querySelector('[data-fm]'); if (!box) return;
+    var L = [
+      ['НЕОН 88', 88, 'синтвейв', 'Нічний проспект', 'Тролейбус після опівночі', 'neon1', '#ff4fa3', '165567867966777586768566758757684658567576847675776667466757575697857476756778687857568653200000'],
+      ['БЕТОН', 92.4, 'фонк і треп', 'Дрифт до світанку', 'MC Арматура', 'beton1', '#c3c9d1', '123228796988787978988988888778788878777877887888887798777878788887888887768887778888788775432100'],
+      ['ДАХ', 95.7, 'лоу-фай', 'Чай із термоса', 'Сусід Згори', 'dakh1', '#ffb066', '347395675868458874886747673585836586586667967376583886349675796649677588738858496564856535410000'],
+      ['ГЕНЕРАТОР', 99.3, 'драм-н-бейс', 'Кіловат', "Подовжувач на П'ять Метрів", 'gen1', '#ffd93b', '344243447867886586868786688658676777769787898769876879778876879787877887787888988797868865431000'],
+      ['ЯЛИНКА', 101.2, 'новорічне', 'Дзенькіт на швидкості', 'Сани з Мотором', 'yalynka1', '#ff6d64', '069876958676688977777667767764978789766887857577877775888475748596979685887484669677778775300000'],
+      ['ГУРКІТ', 103.1, 'рок і метал', 'Без гальм', 'Гаражний Кооператив', 'hurkit2', '#ff7a26', '298855775577676878688568856677658978876668765794677797886678677876689857867676658747777624200000'],
+      ['ПОЛОНИНА', 106.8, 'народне з електрикою', 'Щедрик під напругою', 'Смерекова Підстанція', 'polonyna2', '#6fdc7c', '232323232222336777777775787778777777776776777678888877877777679887887787779788787867878775432100']
+    ];
+    var dial = box.querySelector('.dial'), wave = box.querySelector('.wave'), list = box.querySelector('.pick'), name = box.querySelector('b'), sub = box.querySelector('.air span'), big = box.querySelector('.play');
+    var F0 = 87, F1 = 108, au = new Audio(), cur = 0, bars = [], picks = [], needle; au.preload = 'none'; au.volume = .85;
+    function el(tag, cls, to) { var e = document.createElement(tag); if (cls) e.className = cls; to.appendChild(e); return e; }
+    function at(f) { return ((f - F0) / (F1 - F0) * 100).toFixed(2) + '%'; }
+    for (var f = F0; f <= F1 + .01; f += .5) { var major = Math.abs(f % 4) < .01, t = el('i', major ? 'm' : '', dial); t.style.left = at(f); if (major) t.setAttribute('data-n', f); }
+    L.forEach(function (s, i) {
+      var d = el('u', 'st', dial); d.style.left = at(s[1]); d.style.background = s[6];
+      var b = el('button', '', el('li', '', list)); b.type = 'button'; b.textContent = s[0]; el('small', '', b).textContent = s[1].toFixed(1); b.setAttribute('aria-pressed', 'false'); b.onclick = function () { if (i === cur && !au.paused) au.pause(); else tune(i, true); }; picks.push(b);
+    });
+    needle = el('i', 'needle', dial); for (var k = 0; k < 96; k++) bars.push(el('i', '', wave));
+    function show() { var p = au.duration ? au.currentTime / au.duration * 96 : 0; bars.forEach(function (b, i) { b.className = i < p ? 'd' : ''; }); }
+    function tune(i, play) {
+      var s = L[i], same = i === cur && au.src; cur = i; needle.style.left = at(s[1]); name.textContent = s[0]; sub.textContent = s[2] + '. «' + s[3] + '», ' + s[4]; wave.style.setProperty('--c', s[6]);
+      bars.forEach(function (b, k) { b.style.height = 10 + s[7][k] * 10 + '%'; }); picks.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
+      if (!play) return; if (!same) au.src = 'media/radio/' + s[5] + '.m4a'; var p = au.play(); if (p) p.catch(function () { });
+    }
+    big.onclick = function () { if (au.paused) tune(cur, true); else au.pause(); };
+    wave.onclick = function (e) { var r = wave.getBoundingClientRect(), k = (e.clientX - r.left) / r.width; if (!au.src) return tune(cur, true); if (au.duration) { au.currentTime = k * au.duration; au.play(); } };
+    au.onplay = function () { box.classList.add('on'); big.setAttribute('aria-label', 'Пауза'); }; au.onpause = function () { box.classList.remove('on'); big.setAttribute('aria-label', 'Грати'); };
+    au.ontimeupdate = show; au.onended = function () { tune((cur + 1) % L.length, true); };
+    tune(0, false);
+  })();
 
   // телефон: надіслати або скопіювати адресу
   function said(b, t) { if (!b.dataset.t) b.dataset.t = b.textContent; b.textContent = t; clearTimeout(b.tm); b.tm = setTimeout(function () { b.textContent = b.dataset.t; }, 2600); }

@@ -1,7 +1,7 @@
-version=202612261257
-size=1096667334
-sha256=caf53a6123fd95e8c8b74d76872c00f4b02d1e2790844a05ac85408ac4990149
-zip=https://github.com/qevronyx/rozlom/releases/download/v2026.12.26-1257/Rozlom_gra.zip
+version=202612261700
+size=1160432769
+sha256=0b719dabff81a13e73dbd387637b316839f355b104c964ecbbb05b5155592d56
+zip=https://github.com/qevronyx/rozlom/releases/download/v2026.12.26-1700/Rozlom_gra.zip
 zip=https://drive.usercontent.google.com/download?id=1ymMRzN026yl5PvF5NEy95Mz0KQJ8_HNn&export=download&confirm=t
 launcher=21
 launcherurl=https://github.com/qevronyx/rozlom/releases/latest/download/Rozlom_Launcher.exe
